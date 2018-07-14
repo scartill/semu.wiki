@@ -4,7 +4,7 @@ Toy 32-bit von Neumann machine emulator for experimental and educational uses
 
 ## Quick start
 
-Python 3.5 required on path.
+Python 3.x required on path.
 
 Go to basic example
 
