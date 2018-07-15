@@ -9,6 +9,9 @@ Mnemonics:
 * M[x] - memory at address 'x'
 * Ux - unsigned constant number 'x'
 * Sx - signed constant number 'x'
+* L[n] - peripheral on line 'n'
+* IP - instruction pointer register
+* SP - stack pointer register
 
 Everything is 32-bit.
 
@@ -17,63 +20,69 @@ Syntax given below is translated by SASM assembler into loadable binary.
 # Basic
 
 ## hlt - Halt
-Assembly syntax: `hlt`
+Syntax: `hlt`
 
-Operation: Stops emulation
+Operation: Stops Emulation
 
-Comment: Opcode is 0x00, it makes it easier to detect bugs
+Opcode is 0x00, it makes it easier to detect bugs
 
-## nop - No operation
+## nop - No Operation
 Syntax: `nop`
 
 Operation: Does nothing
 
-Comment: After execution, emulation thread sleeps for 0.1 seconds
+After execution, emulation thread sleeps for 0.1 seconds
 
-## jmp - Unconditional jump
-Syntax: `jmp`
+## jmp - Unconditional Jump
+Syntax: `jmp R1`
 
-Operation: goto R1
+Operation: IP -> R1
 
-## ldc - Load constant
+## ldc - Load Constant
 Syntax: `ldc U1 R2`
 
 Operation: U1 -> R2
 
-## mrm - Move register to memory
+## mrm - Write Register to Memory
 Syntax: `mrm R1 R2`
 
 Operation: R1 -> M[R2]
 
-## mmr
-Syntax: `mmr`
+## mmr - Read from memory to register
+Syntax: `mmr R1 R2`
 
 Operation: M[R1] -> R2
 
-## out
-Syntax: `out`
+## out - Signal to Peripheral
+Syntax: `out R1`
 
-Operation: signal L[R1]
+Operation: signal -> L[R1]
 
-## jgt
-Syntax: `jgt`
+Sends signal to peripheral in given line
+
+## jgt - Conditional Jump
+Syntax: `jgt R1 R2`
 
 Operation: if R1 .gt 0 jmp R2
 
-## opn
+## opn - Open
 Syntax: `opn`
 
-Operation: open interrupts
+Operation: enable interrupts 
+
+When interrupts are enabled, signal from a peripheral lead to call of corresponding interrupt handler.
 
 ## cls
 Syntax: `cls`
 
 Operation: close interrupts
 
-## ldr
+## ldr - Load Relative
 Syntax: `ldr`
 
 Operation: IP + S1 -> R2
+
+
 
 ## lsp
 Syntax: `lsp`
