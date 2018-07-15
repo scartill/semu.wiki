@@ -205,7 +205,7 @@ The set of arithmetic and bitwise operations performed on 32-bit words.
 
 **Operation:** R1 & R2 -> R3
 
-# 'Forth wall'
+# 'Fourth wall'
 ## bpt - Breakpoint
 **Syntax:** `bpt U1`
 
