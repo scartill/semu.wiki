@@ -28,7 +28,28 @@ Command can be grouped into:
 
 See Machine Opcode for reference.
 
-* Memory
-* Interrupts
-* Startup
+# Memory
+
+Memory is represented as plain bytearray. An address in memory is in bytes, but any operation manipulates 32-bit (4 byte) values.
+
+Memory layout is as following:
+* Interrupt vector at address 0x00000000. Size as number of peripheral lines (default 16) multiplied by 4. Each 32-bit element of the vector holds an address of the handler.
+* Serial device 'mapped memory' for interaction with emulated serial device (default 256 bytes)
+* Read-only-memory (ROM base address)
+
+ROM is emulated by a binary file on host filesystem, which is passed to emulator as a parameter. Binary ROM is created by the assembler.
+
+# Interrupts and peripherals
+
+# Start-up
+
+Machine start-up procedure is as following:
+* Each peripheral is started
+* GPRs are initialized to 0x00
+* IP is set to the ROM base address
+* II is set to 'inhibit'
+* SP is set to 0x00
+* Memory is zeroed
+* ROM image is copied to memory starting from ROM base address
+
 * Configuration
