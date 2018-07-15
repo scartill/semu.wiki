@@ -29,7 +29,7 @@ Opcode is 0x00, it makes it easier to detect bugs
 ## nop - No Operation
 Syntax: `nop`
 
-Operation: Does nothing
+Operation: none
 
 After execution, emulation thread sleeps for 0.1 seconds
 
@@ -111,7 +111,7 @@ Causes virtual loopback device (located on line 0) to trigger an interrupt signa
 ## cll - Procedure Call
 Syntax: `cll R1`
 
-Operation: push IP + 4; jmp R1
+Operation: `push IP + 4; jmp R1`
 
 Support functions and procedures: saves return address on stack and then jumps to given address.
 
@@ -122,79 +122,88 @@ Operation: JMP [SP--]
 
 Fetch return address from the stack and jump there.
 
-## irx
+## irx - Interrupt Return
 Syntax: `irx`
 
-Operation: POP h-a; ret; opn
+Operation: equivalent of `pop h-a; ret; opn`
 
-## ssp
-Syntax: `ssp`
+Performs a procedure which is reverse of peripheral interrupt: restores all registers from the stack, returns the address fetches from the stack, re-enables interrupts.
+
+When stack pointer is changed by the interrupt handler, this constitutes a context switch.
+
+## ssp - Save Stack Pointer
+Syntax: `ssp R1`
 
 Operation: SP -> R1
 
-## mrr
-Syntax: `mrr`
+## mrr - Move Register to Register
+Syntax: `mrr R1 R2`
 
 Operation: R1 -> R2
 
 # Arithmetic
-## inv
-Syntax: `inv`
+
+The set of arithmetic and bitwise operations performed on 32-bit words.
+
+## inv - Inversion
+Syntax: `inv R1 R2`
 
 Operation: ~R1 -> R2
 
-## add
-Syntax: `add`
+## add - Addition
+Syntax: `add R1 R2 R3`
 
 Operation: R1 +  R2 -> R3
 
-## sub
-Syntax: `sub`
+## sub - Substraction
+Syntax: `sub R1 R2 R3`
 
 Operation: R1 -  R2 -> R3
 
-## mul
-Syntax: `mul`
+## mul - Multiplications
+Syntax: `mul R1 R2 R3`
 
 Operation: R1 *  R2 -> R3
 
-## div
-Syntax: `div`
+## div - Integer Division
+Syntax: `div R1 R2 R3`
 
 Operation: R1 // R2 -> R3
 
-## mod
-Syntax: `mod`
+## mod - Modulo
+Syntax: `mod R1 R2 R3`
 
 Operation: R1 %  R2 -> R3
 
-## rsh
-Syntax: `rsh`
+## rsh - Right Shift
+Syntax: `rsh R1 R2 R3`
 
 Operation: R1 >> R2 -> R3
 
-## lsh
-Syntax: `lsh`
+## lsh - Left Shift
+Syntax: `lsh R1 R2 R3`
 
 Operation: R1 << R2 -> R3
 
-## bor
-Syntax: `bor`
+## bor - Bitwise OR
+Syntax: `bor R1 R2 R3`
 
 Operation: R1 | R2 -> R3
 
-## xor
-Syntax: `xor`
+## xor - Bitwise XOR
+Syntax: `xor R1 R2 R3`
 
 Operation: R1 ^ R2 -> R3
 
-## band
-Syntax: `band`
+## band - Bitwise AND
+Syntax: `band R1 R2 R3`
 
 Operation: R1 & R2 -> R3
 
 # Emulated
-## bpt
-Syntax: `bpt`
+## bpt - Breakpoint
+Syntax: `bpt U1`
 
-Operation: U1 -> external breakpoint 
+Operation: none
+
+Before execution, emulator prints out breakpoint number (U1) and registers contents.
