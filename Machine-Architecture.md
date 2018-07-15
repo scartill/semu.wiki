@@ -41,6 +41,11 @@ ROM is emulated by a binary file on host filesystem, which is passed to emulator
 
 # Interrupts and peripherals
 
+## Lines
+## Signals
+## Interrupt
+## Peripheral
+
 # Start-up
 
 Machine start-up procedure is as following:
