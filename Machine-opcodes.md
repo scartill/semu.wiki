@@ -1,15 +1,49 @@
 # Machine code and assembly operation codes
 
+General-purpose registers (GPR) are **a** to **h**.
+
+Most of the commands take GPRs as operands, few take constants or no arguments at all.
+
+Mnemonics:
+* Rx - GPR-type operand number 'x' (starting from 1)
+* M[x] - memory at address 'x'
+* Ux - unsigned constant number 'x'
+* Sx - signed constant number 'x'
+
+Everything is 32-bit.
+
+Syntax given below is translated by SASM assembler into loadable binary.
+
 # Basic
-`hlt`  Stops emulation
 
-`nop`
+## hlt - Halt
+Assembly syntax: `hlt`
 
-`jmp` goto R1
+Operation: Stops emulation
 
-`ldc` U1 -> R2
+Comment: Opcode is 0x00, it makes it easier to detect bugs
 
-`mrm` R1 -> M[R2]
+## nop - No operation
+Syntax: `nop`
+
+Operation: Does nothing
+
+Comment: After execution, emulation thread sleeps for 0.1 seconds
+
+## jmp - Unconditional jump
+Syntax: `jmp`
+
+Operation: goto R1
+
+## ldc - Load constant
+Syntax: `ldc U1 R2`
+
+Operation: U1 -> R2
+
+## mrm - Move register to memory
+Syntax: `mrm R1 R2`
+
+Operation: R1 -> M[R2]
 
 `mmr` M[R1] -> R2
 
