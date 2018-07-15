@@ -1,4 +1,4 @@
-# Machine code and assembly operation codes
+# Machine Code and Assembly Operation Codes
 
 General-purpose registers (GPR) are **a** to **h**.
 
@@ -17,7 +17,7 @@ Everything is 32-bit.
 
 Syntax given below is translated by SASM assembler into loadable binary.
 
-# Basic
+# Basic Commands
 
 ## hlt - Halt
 Syntax: `hlt`
@@ -108,15 +108,19 @@ Operation: INT L[0]
 
 Causes virtual loopback device (located on line 0) to trigger an interrupt signal.
 
-## cll
-Syntax: `cll`
+## cll - Procedure Call
+Syntax: `cll R1`
 
-Operation: PSH IP + 4; JMP R1
+Operation: push IP + 4; jmp R1
 
-## ret
+Support functions and procedures: saves return address on stack and then jumps to given address.
+
+## ret - Return from Procedure
 Syntax: `ret`
 
 Operation: JMP [SP--]
+
+Fetch return address from the stack and jump there.
 
 ## irx
 Syntax: `irx`
