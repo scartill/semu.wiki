@@ -57,4 +57,6 @@ Machine start-up procedure is as following:
 * Memory is zeroed
 * ROM image is copied to memory starting from ROM base address
 
-* Configuration
+# Configuration
+
+Memory size and layout may be configured via `hwconf.py` source file. See [[Emulator]]
