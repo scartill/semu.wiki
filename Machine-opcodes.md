@@ -45,58 +45,139 @@ Syntax: `mrm R1 R2`
 
 Operation: R1 -> M[R2]
 
-`mmr` M[R1] -> R2
+## mmr
+Syntax: `mmr`
 
-`out` signal L[R1]
+Operation: M[R1] -> R2
 
-`jgt` if R1 .gt 0 jmp R2
+## out
+Syntax: `out`
 
-`opn` open interrupts
+Operation: signal L[R1]
 
-`cls` close interrupts
+## jgt
+Syntax: `jgt`
 
-`ldr` IP + S1 -> R2
+Operation: if R1 .gt 0 jmp R2
 
-`lsp` R1 -> SP
+## opn
+Syntax: `opn`
 
-`psh` R1 -> [SP++]
+Operation: open interrupts
 
-`pop` [SP--] -> R1
+## cls
+Syntax: `cls`
 
-`int` INT L[0]
+Operation: close interrupts
 
-`cll` PSH IP + 4; JMP R1
+## ldr
+Syntax: `ldr`
 
-`ret` JMP [SP--]
+Operation: IP + S1 -> R2
 
-`irx` POP h-a; ret; opn
+## lsp
+Syntax: `lsp`
 
-`ssp` SP -> R1
+Operation: R1 -> SP
 
-`mrr` R1 -> R2
+## psh
+Syntax: `push`
+
+Operation: R1 -> [SP++]
+
+## pop
+Syntax: `pop`
+
+Operation: [SP--] -> R1
+
+## int
+Syntax: `int`
+
+Operation: INT L[0]
+
+## cll
+Syntax: `cll`
+
+Operation: PSH IP + 4; JMP R1
+
+## ret
+Syntax: `ret`
+
+Operation: JMP [SP--]
+
+## irx
+Syntax: `irx`
+
+Operation: POP h-a; ret; opn
+
+## ssp
+Syntax: `ssp`
+
+Operation: SP -> R1
+
+## mrr
+Syntax: `mrr`
+
+Operation: R1 -> R2
 
 # Arithmetic
-`inv` ~R1 -> R2
+## inv
+Syntax: `inv`
 
-`add` R1 +  R2 -> R3
+Operation: ~R1 -> R2
 
-`sub` R1 -  R2 -> R3
+## add
+Syntax: `add`
 
-`mul` R1 *  R2 -> R3
+Operation: R1 +  R2 -> R3
 
-`div` R1 // R2 -> R3
+## sub
+Syntax: `sub`
 
-`mod` R1 %  R2 -> R3
+Operation: R1 -  R2 -> R3
 
-`rsh` R1 >> R2 -> R3
+## mul
+Syntax: `mul`
 
-`lsh` R1 << R2 -> R3
+Operation: R1 *  R2 -> R3
 
-`bor` R1 | R2 -> R3
+## div
+Syntax: `div`
 
-`xor` R1 ^ R2 -> R3
+Operation: R1 // R2 -> R3
 
-`band` R1 & R2 -> R3
+## mod
+Syntax: `mod`
+
+Operation: R1 %  R2 -> R3
+
+## rsh
+Syntax: `rsh`
+
+Operation: R1 >> R2 -> R3
+
+## lsh
+Syntax: `lsh`
+
+Operation: R1 << R2 -> R3
+
+## bor
+Syntax: `bor`
+
+Operation: R1 | R2 -> R3
+
+## xor
+Syntax: `xor`
+
+Operation: R1 ^ R2 -> R3
+
+## band
+Syntax: `band`
+
+Operation: R1 & R2 -> R3
 
 # Emulated
-`bpt` U1 -> external breakpoint 
+## bpt
+Syntax: `bpt`
+
+Operation: U1 -> external breakpoint 
