@@ -24,7 +24,7 @@ Command can be grouped into:
 * Interrupt control commands: `out, irx, opn, cls`
 * Arithmetic: `inv, add, sub, mul, div, mod, rsh, lsh, bor, xor, band`
 * Special commands: `nop`
-* 'Forth wall' commands: `bpt`
+* 'Fourth wall' commands: `bpt`
 
 See [[Machine-Opcodes]] for reference.
 
