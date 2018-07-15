@@ -10,8 +10,13 @@ Mnemonics:
 * Ux - unsigned constant number 'x'
 * Sx - signed constant number 'x'
 * L[n] - peripheral on line 'n'
+
+Hidden registers:
 * IP - instruction pointer register
 * SP - stack pointer register
+* II - interrupts inhibited
+
+Hidden registers cannot be used directly.
 
 Everything is 32-bit.
 
@@ -20,190 +25,190 @@ Syntax given below is translated by SASM assembler into loadable binary.
 # Basic Commands
 
 ## hlt - Halt
-Syntax: `hlt`
+**Syntax:** `hlt`
 
-Operation: Stops Emulation
+**Operation:** Stops Emulation
 
 Opcode is 0x00, it makes it easier to detect bugs
 
 ## nop - No Operation
-Syntax: `nop`
+**Syntax:** `nop`
 
-Operation: none
+**Operation:** none
 
 After execution, emulation thread sleeps for 0.1 seconds
 
 ## jmp - Unconditional Jump
-Syntax: `jmp R1`
+**Syntax:** `jmp R1`
 
-Operation: IP -> R1
+**Operation:** IP -> R1
 
 ## ldc - Load Constant
-Syntax: `ldc U1 R2`
+**Syntax:** `ldc U1 R2`
 
-Operation: U1 -> R2
+**Operation:** U1 -> R2
 
 ## mrm - Write Register to Memory
-Syntax: `mrm R1 R2`
+**Syntax:** `mrm R1 R2`
 
-Operation: R1 -> M[R2]
+**Operation:** R1 -> M[R2]
 
 ## mmr - Read from memory to register
-Syntax: `mmr R1 R2`
+**Syntax:** `mmr R1 R2`
 
-Operation: M[R1] -> R2
+**Operation:** M[R1] -> R2
 
 ## out - Signal to Peripheral
-Syntax: `out R1`
+**Syntax:** `out R1`
 
-Operation: signal -> L[R1]
+**Operation:** signal -> L[R1]
 
 Sends signal to peripheral in given line
 
 ## jgt - Conditional Jump
-Syntax: `jgt R1 R2`
+**Syntax:** `jgt R1 R2`
 
-Operation: if R1 .gt 0 jmp R2
+**Operation:** if R1 .gt 0 jmp R2
 
-## opn - Open
-Syntax: `opn`
+## opn - Open Interrupts
+**Syntax:** `opn`
 
-Operation: enable interrupts 
+**Operation:** 0 -> II
 
 When interrupts are enabled, signal from a peripheral lead to call of corresponding interrupt handler.
 
-## cls
-Syntax: `cls`
+## cls - Close Interrupts
+**Syntax:** `cls`
 
-Operation: close interrupts
+**Operation:** 0 -> II
 
 ## ldr - Load Relative
-Syntax: `ldr S1 R2`
+**Syntax:** `ldr S1 R2`
 
-Operation: IP + S1 -> R2
+**Operation:** IP + S1 -> R2
 
 Reads from memory from address calculated from instruction pointer and given signed constant.
 
 ## lsp - Load Stack Pointer
-Syntax: `lsp R1`
+**Syntax:** `lsp R1`
 
-Operation: R1 -> SP
+**Operation:** R1 -> SP
 
 ## psh - Push to Stack
-Syntax: `push R1`
+**Syntax:** `push R1`
 
-Operation: R1 -> [SP++]
+**Operation:** R1 -> [SP++]
 
 Stack grows from lower address to higher.
 
 ## pop - Fetch from Stack
-Syntax: `pop R1`
+**Syntax:** `pop R1`
 
-Operation: [SP--] -> R1
+**Operation:** [SP--] -> R1
 
 ## int - Loopback Interrupt
-Syntax: `int`
+**Syntax:** `int`
 
-Operation: INT L[0]
+**Operation:** INT L[0]
 
 Causes virtual loopback device (located on line 0) to trigger an interrupt signal.
 
 ## cll - Procedure Call
-Syntax: `cll R1`
+**Syntax:** `cll R1`
 
-Operation: `push IP + 4; jmp R1`
+**Operation:** `push IP + 4; jmp R1`
 
 Support functions and procedures: saves return address on stack and then jumps to given address.
 
 ## ret - Return from Procedure
-Syntax: `ret`
+**Syntax:** `ret`
 
-Operation: JMP [SP--]
+**Operation:** JMP [SP--]
 
 Fetch return address from the stack and jump there.
 
 ## irx - Interrupt Return
-Syntax: `irx`
+**Syntax:** `irx`
 
-Operation: equivalent of `pop h-a; ret; opn`
+**Operation:** equivalent of `pop h-a; ret; opn`
 
 Performs a procedure which is reverse of peripheral interrupt: restores all registers from the stack, returns the address fetches from the stack, re-enables interrupts.
 
 When stack pointer is changed by the interrupt handler, this constitutes a context switch.
 
 ## ssp - Save Stack Pointer
-Syntax: `ssp R1`
+**Syntax:** `ssp R1`
 
-Operation: SP -> R1
+**Operation:** SP -> R1
 
 ## mrr - Move Register to Register
-Syntax: `mrr R1 R2`
+**Syntax:** `mrr R1 R2`
 
-Operation: R1 -> R2
+**Operation:** R1 -> R2
 
 # Arithmetic
 
 The set of arithmetic and bitwise operations performed on 32-bit words.
 
 ## inv - Inversion
-Syntax: `inv R1 R2`
+**Syntax:** `inv R1 R2`
 
-Operation: ~R1 -> R2
+**Operation:** ~R1 -> R2
 
 ## add - Addition
-Syntax: `add R1 R2 R3`
+**Syntax:** `add R1 R2 R3`
 
-Operation: R1 +  R2 -> R3
+**Operation:** R1 +  R2 -> R3
 
 ## sub - Substraction
-Syntax: `sub R1 R2 R3`
+**Syntax:** `sub R1 R2 R3`
 
-Operation: R1 -  R2 -> R3
+**Operation:** R1 -  R2 -> R3
 
 ## mul - Multiplications
-Syntax: `mul R1 R2 R3`
+**Syntax:** `mul R1 R2 R3`
 
-Operation: R1 *  R2 -> R3
+**Operation:** R1 *  R2 -> R3
 
 ## div - Integer Division
-Syntax: `div R1 R2 R3`
+**Syntax:** `div R1 R2 R3`
 
-Operation: R1 // R2 -> R3
+**Operation:** R1 // R2 -> R3
 
 ## mod - Modulo
-Syntax: `mod R1 R2 R3`
+**Syntax:** `mod R1 R2 R3`
 
-Operation: R1 %  R2 -> R3
+**Operation:** R1 %  R2 -> R3
 
 ## rsh - Right Shift
-Syntax: `rsh R1 R2 R3`
+**Syntax:** `rsh R1 R2 R3`
 
-Operation: R1 >> R2 -> R3
+**Operation:** R1 >> R2 -> R3
 
 ## lsh - Left Shift
-Syntax: `lsh R1 R2 R3`
+**Syntax:** `lsh R1 R2 R3`
 
-Operation: R1 << R2 -> R3
+**Operation:** R1 << R2 -> R3
 
 ## bor - Bitwise OR
-Syntax: `bor R1 R2 R3`
+**Syntax:** `bor R1 R2 R3`
 
-Operation: R1 | R2 -> R3
+**Operation:** R1 | R2 -> R3
 
 ## xor - Bitwise XOR
-Syntax: `xor R1 R2 R3`
+**Syntax:** `xor R1 R2 R3`
 
-Operation: R1 ^ R2 -> R3
+**Operation:** R1 ^ R2 -> R3
 
 ## band - Bitwise AND
-Syntax: `band R1 R2 R3`
+**Syntax:** `band R1 R2 R3`
 
-Operation: R1 & R2 -> R3
+**Operation:** R1 & R2 -> R3
 
 # Emulated
 ## bpt - Breakpoint
-Syntax: `bpt U1`
+**Syntax:** `bpt U1`
 
-Operation: none
+**Operation:** none
 
 Before execution, emulator prints out breakpoint number (U1) and registers contents.
