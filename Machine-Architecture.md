@@ -26,7 +26,7 @@ Command can be grouped into:
 * Special commands: `nop`
 * 'Forth wall' commands: `bpt`
 
-See Machine Opcode for reference.
+See [[Machine-Opcodes]] for reference.
 
 # Memory
 
