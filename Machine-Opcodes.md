@@ -78,31 +78,35 @@ Syntax: `cls`
 Operation: close interrupts
 
 ## ldr - Load Relative
-Syntax: `ldr`
+Syntax: `ldr S1 R2`
 
 Operation: IP + S1 -> R2
 
+Reads from memory from address calculated from instruction pointer and given signed constant.
 
-
-## lsp
-Syntax: `lsp`
+## lsp - Load Stack Pointer
+Syntax: `lsp R1`
 
 Operation: R1 -> SP
 
-## psh
-Syntax: `push`
+## psh - Push to Stack
+Syntax: `push R1`
 
 Operation: R1 -> [SP++]
 
-## pop
-Syntax: `pop`
+Stack grows from lower address to higher.
+
+## pop - Fetch from Stack
+Syntax: `pop R1`
 
 Operation: [SP--] -> R1
 
-## int
+## int - Loopback Interrupt
 Syntax: `int`
 
 Operation: INT L[0]
+
+Causes virtual loopback device (located on line 0) to trigger an interrupt signal.
 
 ## cll
 Syntax: `cll`
