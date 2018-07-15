@@ -42,9 +42,33 @@ ROM is emulated by a binary file on host filesystem, which is passed to emulator
 # Interrupts and peripherals
 
 ## Lines
-## Signals
+
+A peripheral emulates input/output devices external to a processor.
+
+A lines is a virtual connection point for a peripheral devices. It passed signals from processor to a device and from a device to a processor.
+
+A signal from a device causes an interrupt procedure execution. If interrupts are disabled, a procedure is postponed and will happen as soon as interrupts are enabled again. A unique handler is associated with a line. Its address should be written by start-up code into the interrupt vector. Note that SEMU machine starts with interrupts disabled.
+
+A signal to a device is handled differently, depending on a device. Use `out` command to issue a signal.
+
+There are fixed number if peripheral/interrupt lines (16 by default).
+
 ## Interrupt
-## Peripheral
+
+When a peripheral issues a signal and interrupts are enabled, the following procedure is performed by SEMU:
+* Interrupts are disabled
+* IP is pushed to the stack
+* GPRs are pushed to the stack (**a**-**h**)
+* Interrupt handler address is calculated based on interrupt vector base address and line number
+* IP is set to that address, causing further execution of the handler
+
+A proper handler would perform some quick operation and then return using `irx` command. Handler may also use `lsp` command to change the current stack. Most notable usage is context switching based on timer signal.
+
+## Loopback
+
+An interrupt handler number 0 is assigned to 'loopback' devices. This device doesn't support `out` signals. A interrupt from this device can be triggered programmatically by `int` command.
+
+More reading: [[Peripherals]]
 
 # Start-up
 
