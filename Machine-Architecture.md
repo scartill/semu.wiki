@@ -4,3 +4,4 @@
 * Memory
 * Interrupts
 * Startup
+* Configuration
