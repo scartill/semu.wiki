@@ -24,6 +24,6 @@ Start emulation. This example start a micro-kernel and two user threads. One thr
 
 Start emulated serial device monitor in separate shell. NB: Device emulator sends data to the monitor using UDP.
 
-`py src\semuser.py`
+`py src/semuser.py`
 
 You should see 'First' and 'Second' string output in monitor shell. Also note 'T' symbols in main shell, which designates system timer ticks.
