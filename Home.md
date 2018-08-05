@@ -2,7 +2,7 @@
 
 Toy 32-bit von Neumann machine emulator for experimental and educational uses
 
-## Quick start
+## Quick Start
 
 Python 3.x required on path.
 
