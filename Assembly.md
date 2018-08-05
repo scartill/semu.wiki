@@ -19,6 +19,7 @@
 ## Arrays
 * Word array
 * Structure array
+* ITEM
 ## Functions and Calls
 * FUNC
 * CALL
