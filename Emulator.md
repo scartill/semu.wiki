@@ -9,3 +9,7 @@
 * 100 - Execution stopped due to other (such as errorneous instruction)
 
 # Tweaking configuration
+
+# Settings
+
+# Using configuration writer
