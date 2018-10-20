@@ -14,6 +14,7 @@
 * DW
 * DS
 * DT
+* CONST and CLOAD
 ## Structures
 * STRUCT
 ## Arrays
@@ -25,5 +26,4 @@
 * CALL
 ## Local Variables
 * DW
-* LSTORE
-* LLOAD
+* LSTORE and LLOAD
