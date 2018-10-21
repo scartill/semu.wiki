@@ -205,10 +205,10 @@ The set of arithmetic and bitwise operations performed on 32-bit words.
 
 **Operation:** R1 & R2 -> R3
 
-# 'Fourth wall'
-## bpt - Breakpoint
-**Syntax:** `bpt U1`
+# External debug commands
+## cpt - Checkpoint
+**Syntax:** `cpt U1`
 
 **Operation:** none
 
-Before execution, emulator prints out breakpoint number (U1) and registers contents.
+Before execution, emulator prints out checkpoint number (U1) and registers contents.
