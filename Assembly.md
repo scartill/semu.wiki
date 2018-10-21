@@ -17,6 +17,7 @@
 * CONST and CLOAD
 ## Structures
 * STRUCT
+* PTR
 ## Arrays
 * Word array
 * Structure array
