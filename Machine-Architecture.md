@@ -68,6 +68,12 @@ When a peripheral issues a signal and interrupts are enabled, the following proc
 
 A proper handler would perform some quick operation and then return using `irx` command. Handler may also use `lsp` command to change the current stack. Most notable usage is context switching based on timer signal.
 
+## Loopback
+
+An interrupt handler number 0 is assigned to 'loopback' devices. This device doesn't support `out` signals. A interrupt from this device can be triggered programmatically by `int` command.
+
+More reading: [[Peripherals]]
+
 # Protected mode 
 
 Protected mode engages two features:
@@ -87,12 +93,6 @@ Memory management unit is activated in protected mode. An attempt to access a me
 
 * Bad operands violations
 * Protected mode violations
-
-## Loopback
-
-An interrupt handler number 0 is assigned to 'loopback' devices. This device doesn't support `out` signals. A interrupt from this device can be triggered programmatically by `int` command.
-
-More reading: [[Peripherals]]
 
 # Start-up
 
