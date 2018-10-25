@@ -33,8 +33,12 @@ See [[Machine-Opcodes]] for reference.
 Memory is represented as plain bytearray. An address in memory is in bytes, but any operation manipulates 32-bit (4 byte) values.
 
 Memory layout is as following:
-* Interrupt vector at address 0x00000000. Size as number of peripheral lines (default 16) multiplied by 4. Each 32-bit element of the vector holds an address of the handler.
-* Serial device 'mapped memory' for interaction with emulated serial device (default 256 bytes)
+* Interrupt vector at address INT_VECT_BASE. Size as number of peripheral lines (default 16) multiplied by 4. Each 32-bit element of the vector holds an address of the handler.
+* Protected mode configuration at PROTECTED_MODE_BASE, comprising:
+** Violation status
+** Low and high address of allowed region for MMU
+** High address of allowed region for MMU
+* Serial device 'mapped memory' for interaction with emulated serial device (one word at SERIAL_MM_BASE)
 * Read-only-memory (ROM base address)
 
 ROM is emulated by a binary file on host filesystem, which is passed to emulator as a parameter. Binary ROM is created by the assembler.
@@ -64,6 +68,26 @@ When a peripheral issues a signal and interrupts are enabled, the following proc
 
 A proper handler would perform some quick operation and then return using `irx` command. Handler may also use `lsp` command to change the current stack. Most notable usage is context switching based on timer signal.
 
+# Protected mode 
+
+Protected mode engages two features:
+* Protected commands are disabled
+* MMU is activated
+
+Protected mode is activated by `spm` command.
+
+Protected commands include `out, opn, cls` and the `spm`command itself. Execution of protected command in protected mode initiates an interrupt on VIOLATION_LINE. Violation status is writted at corresponding memory address (ref. memory layout).
+
+Protected mode disables by calling `int` command. A handler should be trusted (typically kernel service). Thus code in protected mode it not able to perform any input/output directly and can not hinder preemption.
+
+## Memory management unit
+Memory management unit is activated in protected mode. An attempt to access a memory address outside a protected region will initiate an interrupt on VIOLATION_LINE.
+
+## Violations
+
+* Bad operands violations
+* Protected mode violations
+
 ## Loopback
 
 An interrupt handler number 0 is assigned to 'loopback' devices. This device doesn't support `out` signals. A interrupt from this device can be triggered programmatically by `int` command.
@@ -79,6 +103,7 @@ Machine start-up procedure is as following:
 * II is set to 'inhibit'
 * SP is set to 0x00
 * Memory is zeroed
+* Protected mode is disabled
 * ROM image is copied to memory starting from ROM base address
 
 # Configuration
