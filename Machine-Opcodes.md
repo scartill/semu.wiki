@@ -228,6 +228,6 @@ Before execution, emulator prints out checkpoint number (U1) to stdout and regis
 ## aeq - Assertion
 **Syntax:** `aeq R1 C2`
 
-** Operation:** none
+**Operation:** none
 
 Upon execution, emulator compares `R1` and `C2`. If not equal, emulation stops with non-null error code.
