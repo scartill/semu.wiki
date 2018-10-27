@@ -34,10 +34,6 @@ Memory is represented as plain bytearray. An address in memory is in bytes, but 
 
 Memory layout is as following:
 * Interrupt vector at address INT_VECT_BASE. Size as number of peripheral lines (default 16) multiplied by 4. Each 32-bit element of the vector holds an address of the handler.
-* Protected mode configuration at PROTECTED_MODE_BASE, comprising:
-** Violation status
-** Low and high address of allowed region for MMU
-** High address of allowed region for MMU
 * Serial device 'mapped memory' for interaction with emulated serial device (one word at SERIAL_MM_BASE)
 * Read-only-memory (ROM base address)
 
@@ -82,7 +78,7 @@ Protected mode engages two features:
 
 Protected mode is activated by `spm` command.
 
-Protected commands include `out, opn, cls` and the `spm`command itself. Execution of protected command in protected mode initiates an interrupt on VIOLATION_LINE. Violation status is writted at corresponding memory address (ref. memory layout).
+Protected commands include `out, opn, cls` and the `spm`command itself. Execution of protected command in protected mode initiates an interrupt on VIOLATION_LINE. Violation status can be retrieved by `lpm` command.
 
 Protected mode disables by calling `int` command. A handler should be trusted (typically kernel service). Thus code in protected mode it not able to perform any input/output directly and can not hinder preemption.
 
