@@ -211,4 +211,11 @@ The set of arithmetic and bitwise operations performed on 32-bit words.
 
 **Operation:** none
 
-Before execution, emulator prints out checkpoint number (U1) and registers contents.
+Before execution, emulator prints out checkpoint number (U1) to stdout and registers contents to stderr.
+
+## aeq - Assertion
+**Syntax:** `aeq R1 C2`
+
+** Operation:** none
+
+Upon execution, emulator compares `R1` and `C2`. If not equal, emulation stops with non-null error code.
