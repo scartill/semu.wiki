@@ -23,6 +23,7 @@ Command can be grouped into:
 * Control flow commands: `jmp, jgt, cll, ret, hlt`
 * Interrupt control commands: `out, irx, opn, cls`
 * Arithmetic: `inv, add, sub, mul, div, mod, rsh, lsh, bor, xor, band`
+* Protected mode: `spm, lpm`
 * Special commands: `nop`
 * External debug commands: `cpt, aeq`
 
