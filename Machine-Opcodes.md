@@ -205,6 +205,18 @@ The set of arithmetic and bitwise operations performed on 32-bit words.
 
 **Operation:** R1 & R2 -> R3
 
+# Protected mode
+
+## spm - Enable protected mode
+**Syntax:** `spm R1 R2`
+
+**Operation:** PM enabled; R1 -> MMU low address; R2 -> MMU high address
+
+## lpm - Read protected mode status
+**Syntax:** `lpm R1`
+
+**Operation:** Violation status -> R1
+
 # External debug commands
 ## cpt - Checkpoint
 **Syntax:** `cpt U1`
