@@ -20,7 +20,7 @@ Hidden registers cannot be used directly.
 
 Everything is 32-bit.
 
-Syntax given below is translated by SASM assembler into loadable binary.
+Files that follow the syntax below are translated by the SASM assembler into a loadable binary.
 
 # Basic Commands
 
@@ -29,14 +29,14 @@ Syntax given below is translated by SASM assembler into loadable binary.
 
 **Operation:** Stops Emulation
 
-Opcode is 0x00, it makes it easier to detect bugs
+The Opcode is 0x00, which makes it easier to detect bugs
 
 ## nop - No Operation
 **Syntax:** `nop`
 
 **Operation:** none
 
-After execution, emulation thread sleeps for 0.1 seconds
+After execution, the emulation thread sleeps for 0.1 seconds
 
 ## jmp - Unconditional Jump
 **Syntax:** `jmp R1`
@@ -63,7 +63,7 @@ After execution, emulation thread sleeps for 0.1 seconds
 
 **Operation:** signal -> L[R1]
 
-Sends signal to peripheral in given line
+Sends signal to peripheral in a given line
 
 ## jgt - Conditional Jump
 **Syntax:** `jgt R1 R2`
@@ -75,7 +75,7 @@ Sends signal to peripheral in given line
 
 **Operation:** 0 -> II
 
-When interrupts are enabled, signal from a peripheral lead to call of corresponding interrupt handler.
+When interrupts are enabled, a signal from a peripheral leads to a call of the corresponding interrupt handler.
 
 ## cls - Close Interrupts
 **Syntax:** `cls`
@@ -99,7 +99,7 @@ Reads from memory from address calculated from instruction pointer and given sig
 
 **Operation:** R1 -> [SP++]
 
-Stack grows from lower address to higher.
+The stack grows from a lower address to a higher one.
 
 ## pop - Fetch from Stack
 **Syntax:** `pop R1`
@@ -118,23 +118,23 @@ Causes virtual loopback device (located on line 0) to trigger an interrupt signa
 
 **Operation:** `push IP + 4; jmp R1`
 
-Support functions and procedures: saves return address on stack and then jumps to given address.
+Support functions and procedures: saves return address on the stack and then jumps to given address.
 
 ## ret - Return from Procedure
 **Syntax:** `ret`
 
 **Operation:** JMP [SP--]
 
-Fetch return address from the stack and jump there.
+Fetch the return address from the stack and jump there.
 
 ## irx - Interrupt Return
 **Syntax:** `irx`
 
 **Operation:** equivalent of `pop h-a; ret; opn`
 
-Performs a procedure which is reverse of peripheral interrupt: restores all registers from the stack, returns the address fetches from the stack, re-enables interrupts.
+Performs a procedure that is a reverse of peripheral interrupt: restores all registers from the stack, returns the address fetches from the stack, and re-enables interrupts.
 
-When stack pointer is changed by the interrupt handler, this constitutes a context switch.
+When the stack pointer is changed by the interrupt handler, this constitutes a context switch.
 
 ## ssp - Save Stack Pointer
 **Syntax:** `ssp R1`
@@ -160,7 +160,7 @@ The set of arithmetic and bitwise operations performed on 32-bit words.
 
 **Operation:** R1 +  R2 -> R3
 
-## sub - Substraction
+## sub - Subtraction
 **Syntax:** `sub R1 R2 R3`
 
 **Operation:** R1 -  R2 -> R3
@@ -223,11 +223,11 @@ The set of arithmetic and bitwise operations performed on 32-bit words.
 
 **Operation:** none
 
-Before execution, emulator prints out checkpoint number (U1) to stdout and registers contents to stderr.
+Before execution, the emulator prints out checkpoint number (U1) to stdout and registers contents to stderr.
 
 ## aeq - Assertion
 **Syntax:** `aeq R1 C2`
 
 **Operation:** none
 
-Upon execution, emulator compares `R1` and `C2`. If not equal, emulation stops with non-null error code.
+Upon execution, the emulator compares `R1` and `C2`. If not equal, emulation stops with a non-null error code.
